@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aguapé Drone · Imágenes aéreas · Santa Fe, Argentina</title>
+<meta name="description" content="Fotografía y video aéreo profesional en Santa Fe, Argentina. DJI Mini 4 Pro. Imágenes que flotan sobre lo que nadie ve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #4ade80;
+    --cyan: #22d3ee;
+    --bg: #030d0a;
+    --bg2: #071410;
+    --bg3: #0a1e18;
+    --text: #e8f5f0;
+    --muted: #7aada0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(3,13,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74,222,128,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(34,211,238,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 30% 40%, rgba(74,222,128,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(74,222,128,0.25);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.75rem;
+    color: var(--green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--green) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-slogan {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+  }
+
+  .hero-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid rgba(74,222,128,0.3);
+    color: var(--green);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 100px;
+    transition: border-color 0.3s, background 0.3s;
+    margin-left: 1rem;
+  }
+  .btn-secondary:hover { border-color: var(--green); background: rgba(74,222,128,0.05); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--green), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .section-text {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(74,222,128,0.12);
+    border-radius: 12px;
+    background: rgba(74,222,128,0.03);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .about-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .drone-icon {
+    width: 280px; height: 280px;
+    position: relative;
+  }
+
+  /* SERVICIOS */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+    border: 1px solid rgba(74,222,128,0.1);
+    border-radius: 16px;
+    background: var(--bg2);
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover { border-color: rgba(74,222,128,0.3); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 1.25rem;
+    color: var(--green);
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* POR QUÉ */
+  .why { background: var(--bg2); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+
+  .why-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, rgba(74,222,128,0.3), rgba(34,211,238,0.3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .why-content h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-content p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* CONTACTO */
+  .contact-inner {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 3rem 0;
+    align-items: center;
+  }
+
+  .contact-method {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 2rem;
+    border: 1px solid rgba(74,222,128,0.15);
+    border-radius: 100px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: border-color 0.3s, background 0.3s;
+    min-width: 280px;
+    justify-content: center;
+  }
+
+  .contact-method:hover { border-color: var(--green); background: rgba(74,222,128,0.05); }
+
+  .contact-method svg { width: 18px; height: 18px; color: var(--green); flex-shrink: 0; }
+
+  .contact-cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    color: var(--bg);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border-radius: 100px;
+    margin-top: 1rem;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .contact-cta:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(74,222,128,0.08);
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  footer span {
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    .btn-secondary { margin-left: 0; margin-top: 1rem; }
+    .hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aguapé Drone</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    Santa Fe · Argentina
+  </div>
+  <h1>Aguapé Drone</h1>
+  <p class="hero-slogan">"Imágenes que flotan sobre lo que nadie ve."</p>
+  <p class="hero-location">📍 Fotografía y video aéreo · Santa Fe, Argentina</p>
+  <div class="hero-ctas">
+    <a href="#contacto" class="btn-primary">Solicitar cotización</a>
+    <a href="#servicios" class="btn-secondary">Ver servicios</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">Quiénes somos</p>
+        <h2 class="section-title">Capturamos lo que el ojo humano no puede ver</h2>
+        <p class="section-text">
+          Aguapé Drone es un emprendimiento de fotografía y video aéreo profesional con base en Santa Fe, Argentina. Operamos con DJI Mini 4 Pro para entregar imágenes de alta resolución y videos cinematográficos que transforman la perspectiva de cualquier proyecto.
+        </p>
+        <p class="section-text" style="margin-top:1rem">
+          Trabajamos con empresas, inmobiliarias, eventos y particulares que buscan contenido visual diferente — el que solo es posible desde el aire.
+        </p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">4K</div>
+            <div class="stat-label">Resolución de video</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">48MP</div>
+            <div class="stat-label">Fotografía aérea</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">10km</div>
+            <div class="stat-label">Alcance de transmisión</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">34'</div>
+            <div class="stat-label">Tiempo de vuelo</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <svg class="drone-icon" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4ade80"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4ade80" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+          <!-- Aura rings -->
+          <circle cx="140" cy="140" r="130" stroke="url(#g2)" stroke-width="1"/>
+          <circle cx="140" cy="140" r="100" stroke="url(#g2)" stroke-width="1"/>
+          <circle cx="140" cy="140" r="70" stroke="url(#g2)" stroke-width="1"/>
+          <!-- Arms -->
+          <line x1="140" y1="140" x2="60" y2="80" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="140" y1="140" x2="220" y2="80" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="140" y1="140" x2="60" y2="200" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="140" y1="140" x2="220" y2="200" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <!-- Rotors -->
+          <ellipse cx="60" cy="80" rx="30" ry="10" stroke="url(#g1)" stroke-width="2.5"/>
+          <ellipse cx="220" cy="80" rx="30" ry="10" stroke="url(#g1)" stroke-width="2.5"/>
+          <ellipse cx="60" cy="200" rx="30" ry="10" stroke="url(#g1)" stroke-width="2.5"/>
+          <ellipse cx="220" cy="200" rx="30" ry="10" stroke="url(#g1)" stroke-width="2.5"/>
+          <!-- Body -->
+          <rect x="115" y="120" width="50" height="40" rx="8" fill="url(#g1)" opacity="0.15" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="140" cy="140" r="12" fill="url(#g1)"/>
+          <!-- Camera -->
+          <rect x="132" y="155" width="16" height="12" rx="4" fill="none" stroke="url(#g1)" stroke-width="1.5"/>
+          <circle cx="140" cy="161" r="3" fill="url(#g1)" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <p class="section-label">Lo que hacemos</p>
+    <h2 class="section-title">Servicios aéreos profesionales</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="6" y="12" width="36" height="28" rx="4"/>
+          <circle cx="24" cy="26" r="8"/>
+          <circle cx="24" cy="26" r="4"/>
+          <path d="M16 8h4l2 4h-8z"/>
+        </svg>
+        <h3 class="service-title">Fotografía Aérea</h3>
+        <p class="service-desc">Imágenes de alta resolución desde el aire para inmobiliarias, arquitectura, eventos y proyectos industriales. Perspectivas únicas que ninguna cámara en tierra puede ofrecer.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="4" y="10" width="30" height="28" rx="4"/>
+          <path d="M34 18l10-6v24l-10-6V18z"/>
+          <circle cx="19" cy="24" r="5"/>
+        </svg>
+        <h3 class="service-title">Video Cinematográfico</h3>
+        <p class="service-desc">Producción de video en 4K con movimientos fluidos y encuadres cinematográficos. Ideal para publicidad, turismo, redes sociales y documentales.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M24 4l4 8h8l-6 6 2 8-8-4-8 4 2-8-6-6h8z"/>
+          <circle cx="24" cy="32" r="8"/>
+          <path d="M20 32l3 3 5-5"/>
+        </svg>
+        <h3 class="service-title">Cobertura de Eventos</h3>
+        <p class="service-desc">Registro aéreo de eventos, competencias deportivas, bodas y espectáculos. Capturamos la magnitud y la emoción desde una perspectiva que no se olvida.</p>
+      </div>
+
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 42l10-10M42 6L32 16M14 34l4-4 6 6-4 4-6-6z"/>
+          <rect x="28" y="4" width="16" height="16" rx="2"/>
+          <circle cx="24" cy="24" r="6"/>
+        </svg>
+        <h3 class="service-title">Relevamientos</h3>
+        <p class="service-desc">Inspección y relevamiento de terrenos, construcciones, infraestructura y campos. Imágenes técnicas para análisis, planificación y seguimiento de obras.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="why">
+  <div class="container">
+    <p class="section-label">Por qué elegirnos</p>
+    <h2 class="section-title">Imágenes que marcan la diferencia</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-number">01</div>
+        <div class="why-content">
+          <h3>Equipo profesional</h3>
+          <p>Operamos con DJI Mini 4 Pro, uno de los drones más avanzados del mercado para uso profesional, con estabilización de imagen y sensores de última generación.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-number">02</div>
+        <div class="why-content">
+          <h3>Entrega rápida</h3>
+          <p>Material editado y entregado en tiempo y forma. Trabajamos con criterio profesional para que tu proyecto no espere.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-number">03</div>
+        <div class="why-content">
+          <h3>Mirada local</h3>
+          <p>Conocemos el territorio santafesino — sus paisajes, la luz del Paraná, los humedales — y eso se nota en el resultado final.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-number">04</div>
+        <div class="why-content">
+          <h3>Contenido a medida</h3>
+          <p>Cada trabajo es distinto. Escuchamos lo que necesitás y adaptamos el vuelo, el encuadre y la edición a tu proyecto específico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-inner">
+      <p class="section-label">Hablemos</p>
+      <h2 class="section-title">¿Tenés un proyecto en mente?</h2>
+      <p class="section-text" style="margin: 0 auto 0.5rem; text-align:center">
+        Contanos qué necesitás y te enviamos una cotización sin compromiso.
+      </p>
+      <div class="contact-methods">
+        <a href="mailto:aguapedrone@gmail.com" class="contact-method">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m2 7 10 7 10-7"/>
+          </svg>
+          aguapedrone@gmail.com
+        </a>
+        <a href="https://instagram.com/aguapedrone" target="_blank" class="contact-method">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+          @aguapedrone
+        </a>
+      </div>
+      <a href="mailto:aguapedrone@gmail.com?subject=Consulta%20Aguapé%20Drone&body=Hola%2C%20me%20interesa%20cotizar%20un%20trabajo%20con%20drone." class="contact-cta">
+        Solicitar cotización →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Aguapé Drone</span> · Santa Fe, Argentina · Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
